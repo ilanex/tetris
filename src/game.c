@@ -15,3 +15,17 @@ void game_init(game_t *g){
     g->game_over = 0;
     spawn_random_piece(g);
 }
+
+int game_try_move(game_t *g, int dx, int dy, int drotation){
+    piece_t backup = g->current;
+
+    g->current.x += dx;
+    g->current.y += dy;
+    g->current.rotation = (g->current.rotation + drotation + PIECE_ROTATIONS) % PIECE_ROTATIONS;
+
+    if (field_check_collision(g, &g->current)){
+        g->current = backup;
+        return 0;
+    }
+    return 1;
+}
