@@ -52,11 +52,11 @@ static const char *shapes[PIECE_TYPES][PIECE_ROTATIONS][PIECE_SIZE] = {
     }
 };
 
-int piece_get_cell(int type, int rotation, int px, int py){
-    return shapes[type][rotation][py][px] == "X";
+int piece_get_cell(int type, int rotation, int px, int py){ //закрашена ли клетка
+    return shapes[type][rotation][py][px] == 'X';
 }
 
-void piece_spawn(piece_t *p, int type){
+void piece_spawn(piece_t *p, int type){ 
     p->type = type;
     p->rotation = 0;
     p->x = FIELD_WIDTH / 2 - PIECE_SIZE / 2;

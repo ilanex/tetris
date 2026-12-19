@@ -1,17 +1,20 @@
 #include<stdio.h>
-#include"terminal.h"
+#include "terminal.h"
+#include "piece.h"
 
 int main(){
-    terminal_enable_raw_mode();
-    while(1){
-        int key = terminal_read_key();
-        if(key == 'q'){
-            break;
+    for(int rotat = 0; rotat < 4; ++rotat){
+        for(int y = 0; y < 4; ++y){
+            for(int x = 0; x < 4; ++x){
+                if(piece_get_cell(2, rotat, x, y)){
+                    printf("X");
+                }
+                else{
+                    printf(".");
+                }
+            }
+        printf("\n");
         }
-        if (key != -1){
-            printf("%d\n", key);
-        }
+        printf("------------\n");
     }
-    terminal_disable_raw_mode();
-    return 0;
 }
