@@ -39,7 +39,7 @@ int main(void){
     while(running){
         int key = terminal_read_key();
 
-        if(key == 'q'){
+        if(key == 'p'){
             running = 0;
         }
         else if(key != -1 && !g.game_over){

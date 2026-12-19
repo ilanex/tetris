@@ -60,6 +60,6 @@ void render_draw(game_t *g){
         printf("GAME OVER\r\n");
     }
 
-    printf("a/d - move, w - soft drop, space - hard drop, q - quit\r\n");
+    printf("a/d - move, w - soft drop, space - hard drop, p - quit\r\n");
     fflush(stdout);
 }
