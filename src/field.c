@@ -51,3 +51,39 @@ void field_lock_piece(game_t *g){
         }
     }
 }
+
+static int row_is_full(game_t *g, int row){
+    for(int x = 0; x < FIELD_WIDTH; ++x){
+        if(g->cells[row][x] == 0){ //если хоть 1 символ в строке пустой => строка не full 
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static int remove_row(game_t *g, int row){
+    for(int y = row; y > 0; --y){
+        for(int x = 0; x < FIELD_WIDTH; x++){
+            g->cells[y][x] = g->cells[y - 1][x];
+        }
+    }
+    for (int x = 0; x < FIELD_WIDTH; ++x){
+        g->cells[0][x] = 0;
+    }
+}
+
+int field_clear_lines(game_t *g){
+    int y = FIELD_HIGHT - 1;
+    int cleared = 0;
+
+    while(y >= 0){
+        if(row_is_full(g, y)){
+            remove_row(g, y);
+            cleared++;
+        }
+        else{
+            y--;
+        }
+    }
+    return cleared;
+}
