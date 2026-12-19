@@ -62,21 +62,22 @@ static int row_is_full(game_t *g, int row){
 }
 
 static int remove_row(game_t *g, int row){
-    for(int y = row; y > 0; --y){
-        for(int x = 0; x < FIELD_WIDTH; x++){
-            g->cells[y][x] = g->cells[y - 1][x];
+    for(int y = row; y > 0; --y){ //идем по строкам снизу вверх
+        for(int x = 0; x < FIELD_WIDTH; x++){ //идем по строке
+            g->cells[y][x] = g->cells[y - 1][x]; //двигаем текущий элемент вниз, сдвигая таким образом всю строку вниз
         }
     }
+    //сверху появляется место для новой строки, ее заполняем нулями
     for (int x = 0; x < FIELD_WIDTH; ++x){
         g->cells[0][x] = 0;
     }
 }
 
 int field_clear_lines(game_t *g){
-    int y = FIELD_HIGHT - 1;
+    int y = FIELD_HIGHT - 1; //начинаем снизу поля
     int cleared = 0;
 
-    while(y >= 0){
+    while(y >= 0){ //идем по полю снизу вверх и через remove_row удаляем все полные строки
         if(row_is_full(g, y)){
             remove_row(g, y);
             cleared++;
