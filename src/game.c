@@ -55,3 +55,13 @@ void game_tick(game_t *g){ // 1 тик игры
     }
 }
 
+void game_hard_drop(game_t *g){
+    if(g->game_over){
+        return;
+    }
+
+    while(game_try_move(g, 0, 1, 0)); //падаем пока можем падать вниз
+    lock_and_spawn_next(g); //когда приземлились, спавним новую фигуру
+}
+
+
