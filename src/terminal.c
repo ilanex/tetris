@@ -1,6 +1,6 @@
 #include<termios.h>
 #include<unistd.h>
-#include<terminal.h>
+#include"terminal.h"
 
 static struct termios orig_termios; //переменная стуруктуры для записи базовых настроек терминала
 
