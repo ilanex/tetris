@@ -61,7 +61,7 @@ static int row_is_full(game_t *g, int row){
     return 1;
 }
 
-static int remove_row(game_t *g, int row){
+static void remove_row(game_t *g, int row){
     for(int y = row; y > 0; --y){ //идем по строкам снизу вверх
         for(int x = 0; x < FIELD_WIDTH; x++){ //идем по строке
             g->cells[y][x] = g->cells[y - 1][x]; //двигаем текущий элемент вниз, сдвигая таким образом всю строку вниз

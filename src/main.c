@@ -26,5 +26,38 @@ static void handle_key(game_t *g, int key){
 }
 
 int main(void){
-    
+    game_t g;
+    struct timespec now, last_tick;
+    int running = 1;
+
+    srand((unsigned int)time(NULL));
+    terminal_enable_raw_mode();
+    game_init(&g);
+
+    clock_gettime(CLOCK_MONOTONIC, &last_tick);
+
+    while(running){
+        int key = terminal_read_key();
+
+        if(key == 'q'){
+            running = 0;
+        }
+        else if(key != -1 && !g.game_over){
+            handle_key(&g, key);
+        }
+
+        clock_gettime(CLOCK_MONOTONIC, &now);
+        if(!g.game_over && timespec_diff_ms(&now, &last_tick) >= DROP_MS){
+            game_tick(&g);
+            last_tick = now;
+        }
+
+        render_draw(&g);
+
+        struct timespec sleep_time = {0, TICK_MS * 1000000L};
+        nanosleep(&sleep_time, NULL);
+    }
+
+    terminal_disable_raw_mode();
+    return 0;
 }
