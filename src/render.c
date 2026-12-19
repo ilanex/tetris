@@ -2,12 +2,13 @@
 #include "render.h"
 #include "piece.h"
 
+//cells + piece = grid, то есть объединям уже зафиксированные фигуры с падающей на одном поле
 static void build_display_grid(game_t *g, int grid[FIELD_HIGHT][FIELD_WIDTH]){
     int x, y;
 
     for(y = 0; y < FIELD_HIGHT; ++y){
         for(x = 0; x < FIELD_WIDTH; ++x){
-            grid[y][x] = g->cells[y][x];
+            grid[y][x] = g->cells[y][x]; //локальная копия игрового поля
         }
     }
 
@@ -20,9 +21,45 @@ static void build_display_grid(game_t *g, int grid[FIELD_HIGHT][FIELD_WIDTH]){
 
             int fx = p->x + x;
             int fy = p->y + y;
-            if(fx >= 0 && fx < FIELD_WIDTH && fy >= 0 && fy < FIELD_HIGHT){
+            if(fx >= 0 && fx < FIELD_WIDTH && fy >= 0 && fy < FIELD_HIGHT){ //проверка на колизии с границами
                 grid[fy][fx] = p->type + 1;
             }
         }
     }
+}
+
+void render_draw(game_t *g){
+    int grid[FIELD_HIGHT][FIELD_WIDTH];
+    int x, y;
+
+    build_display_grid(g, grid);
+
+    printf("\x1b[H\x1b[2j"); //очистка экрана
+    printf("Score: %ld\r\n", g->score);
+    printf("+");
+
+    for(x = 0; x < FIELD_WIDTH; ++x){
+        printf("--");
+    }
+    printf("+\r\n");
+
+    for(y = 0; y < FIELD_HIGHT; ++y){
+        printf("|"); // Печатаем в строке левую стенку
+        for(x = 0; x < FIELD_WIDTH; ++x){ // печатаем содержимое строки
+            printf(grid[y][x] ? "[]": "  "); //если 1 значит чета на поле есть -> [], иначе пустота.
+        }
+        printf("|\r\n"); // печатаем правую стенку
+    }
+    printf("+");
+    for(x = 0; x < FIELD_WIDTH; ++x){
+        printf("--");
+    }
+    printf("+\r\n");
+
+    if(g->game_over){
+        printf("GAME OVER\r\n");
+    }
+
+    printf("a/d - move, w - soft drop, space - hard drop, q - quit\r\n");
+    fflush(stdout);
 }
