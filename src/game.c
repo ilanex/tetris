@@ -45,3 +45,13 @@ static void lock_and_spawn_next(game_t *g){
     }
 }
 
+void game_tick(game_t *g){ // 1 тик игры
+    if(g->game_over){ //если мы проиграли игра останавливается, новые фигуры не падают
+        return;
+    }
+
+    if(!game_try_move(g, 0, 1, 0)){ //если вниз на 1 упасть нельзя, значит оно конечно и происходит смена фигуры
+        lock_and_spawn_next(g);
+    }
+}
+
