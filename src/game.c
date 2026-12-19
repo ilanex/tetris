@@ -29,3 +29,19 @@ int game_try_move(game_t *g, int dx, int dy, int drotation){
     }
     return 1;
 }
+
+static void lock_and_spawn_next(game_t *g){
+    int lines;
+
+    field_lock_piece(g); // фиксируем фигуру
+    lines = field_clear_lines(g); // убираем все заполненные строки и запоминаем их кол-во
+    if (lines > 0){
+        g->score += lines * 100; //начисляем нужное кол-во очков за соответствуещее кол-во убранных строк
+    }
+
+    spawn_random_piece(g);
+    if(field_check_collision(g, &g->current)){ // если нет места для спавна
+        g->game_over = 1; //конец игры
+    }
+}
+
