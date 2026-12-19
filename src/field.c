@@ -16,7 +16,7 @@ int field_check_collision(game_t *g, piece_t *p){
                 continue;
             }
 
-            int fx = p->x + py;
+            int fx = p->x + px;
             int fy = p->y + py;
 
             if (fx < 0 || fx >= FIELD_WIDTH || fy >= FIELD_HIGHT){ // проверка выхода за рамки поля
@@ -46,7 +46,7 @@ void field_lock_piece(game_t *g){
             int fy = p->y + py;
 
             if (fy >= 0 && fy < FIELD_HIGHT && fx >= 0 && fx < FIELD_WIDTH){
-                g->cells[fx][fy] = p->type + 1;
+                g->cells[fy][fx] = p->type + 1;
             }
         }
     }

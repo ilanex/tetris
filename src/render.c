@@ -34,7 +34,7 @@ void render_draw(game_t *g){
 
     build_display_grid(g, grid);
 
-    printf("\x1b[H\x1b[2j"); //очистка экрана
+    printf("\x1b[H\x1b[2J"); //очистка экрана
     printf("Score: %ld\r\n", g->score);
     printf("+");
 
