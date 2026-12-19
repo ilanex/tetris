@@ -51,3 +51,14 @@ static const char *shapes[PIECE_TYPES][PIECE_ROTATIONS][PIECE_SIZE] = {
         {"....", "..X.", "XXX.", "...."}
     }
 };
+
+int piece_get_cell(int type, int rotation, int px, int py){
+    return shapes[type][rotation][py][px] == "X";
+}
+
+void piece_spawn(piece_t *p, int type){
+    p->type = type;
+    p->rotation = 0;
+    p->x = FIELD_WIDTH / 2 - PIECE_SIZE / 2;
+    p->y = 0;
+}
