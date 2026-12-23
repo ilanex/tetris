@@ -61,7 +61,10 @@ void game_init(game_t *g){
     field_init(g);
     g->score = 0;
     g->game_over = 0;
+    g->hold_type = -1;
+    g->hold_used = 0;
     g->max_score = game_load_history();
+    g->next_type = rand() % PIECE_TYPES;
     spawn_next_piece(g);
 }
 
