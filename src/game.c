@@ -12,16 +12,16 @@ static void spawn_random_piece(game_t *g){
 
 }
 
-int game_load_history(void){ // возвращает максимум из файла
+long game_load_history(void){ // возвращает максимум из файла
     FILE* f = fopen(HISTORY_FILE, "r");
-    int max_record = 0;
-    int s;
+    long max_record = 0;
+    long s;
 
     if (f == NULL){
         return 0;
     }
 
-    while (fscanf(f, "%d", &s) == 1){
+    while (fscanf(f, "%lld", &s) == 1){
         if(s > max_record){
             max_record = s; // находим максимум в файле
         }
@@ -29,6 +29,16 @@ int game_load_history(void){ // возвращает максимум из фа�
 
     fclose(f);
     return max_record;
+}
+
+void game_save_history(long score){
+    FILE *f = fopen(HISTORY_FILE, "a");
+    if (f == NULL){
+        return;
+    }
+
+    fprintf(f, "%lld", score);
+    fclose(f);
 }
 
 void game_init(game_t *g){
