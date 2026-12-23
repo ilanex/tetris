@@ -21,7 +21,7 @@ long game_load_history(void){ // возвращает максимум из фа
         return 0;
     }
 
-    while (fscanf(f, "%lld", &s) == 1){
+    while (fscanf(f, "%ld", &s) == 1){
         if(s > max_record){
             max_record = s; // находим максимум в файле
         }
@@ -37,7 +37,7 @@ void game_save_history(long score){
         return;
     }
 
-    fprintf(f, "%lld", score);
+    fprintf(f, "%ld", score);
     fclose(f);
 }
 
@@ -75,6 +75,9 @@ static void lock_and_spawn_next(game_t *g){
     spawn_random_piece(g);
     if(field_check_collision(g, &g->current)){ // если нет места для спавна
         g->game_over = 1; //конец игры
+        if(g->max_score < g->score){ // если новый рекорд, то обноляем его
+            game_save_history(g->score);
+        }
     }
 }
 
