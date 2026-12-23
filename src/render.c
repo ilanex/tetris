@@ -35,7 +35,10 @@ void render_draw(game_t *g){
     build_display_grid(g, grid);
 
     printf("\x1b[H\x1b[2J"); //очистка экрана
-    printf("Score: %ld\r\n", g->score);
+    if (g->score > g->max_score){ //в случае если мы во время игры побили рекорд, чтобы он был актуальным
+        g->max_score = g->score;
+    }
+    printf("Score: %ld | Record: %ld\r\n", g->score, g->max_score);
     printf("+");
 
     for(x = 0; x < FIELD_WIDTH; ++x){

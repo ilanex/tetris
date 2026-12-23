@@ -12,7 +12,7 @@ static void spawn_random_piece(game_t *g){
 
 }
 
-long game_load_history(void){ // возвращает максимум из файла
+static long game_load_history(void){ // возвращает максимум из файла
     FILE* f = fopen(HISTORY_FILE, "r");
     long max_record = 0;
     long s;
@@ -31,7 +31,7 @@ long game_load_history(void){ // возвращает максимум из фа
     return max_record;
 }
 
-void game_save_history(long score){
+static void game_save_history(long score){
     FILE *f = fopen(HISTORY_FILE, "a");
     if (f == NULL){
         return;
