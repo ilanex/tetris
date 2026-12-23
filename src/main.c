@@ -6,7 +6,7 @@
 #include "render.h"
 
 #define TICK_MS 16
-#define DROP_MS 500
+
 
 static long timespec_diff_ms(struct timespec *a, struct timespec *b){
     long sec_diff = a->tv_sec - b->tv_sec;
@@ -51,7 +51,7 @@ int main(void){
         }
 
         clock_gettime(CLOCK_MONOTONIC, &now);
-        if(!g.game_over && timespec_diff_ms(&now, &last_tick) >= DROP_MS){
+        if(!g.game_over && timespec_diff_ms(&now, &last_tick) >= game_get_drop_ms(&g)){
             game_tick(&g);
             last_tick = now;
         }
