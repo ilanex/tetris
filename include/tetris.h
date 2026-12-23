@@ -20,6 +20,10 @@ typedef struct{
     long score;
     long max_score;
     int game_over;
+    int next_type;  // тип следующей фигуры
+    int hold_type;  // тип фигуры в запасе, -1 = пусто
+    int hold_used;  // можно ли ещё брать из hold в этом ходу
+
 } game_t;
 
 #endif
