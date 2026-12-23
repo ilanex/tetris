@@ -65,7 +65,7 @@ static void print_sidebar(game_t *g, int y){ //отрисовка боковог
         int ty = y - 7;
         int x;
         printf(" ");
-        if(g->hold_type == -1){
+        if(g->hold_type == -1){ //если в запасе ничего
             printf("        "); 
         }
         else{
@@ -97,6 +97,12 @@ void render_draw(game_t *g){
     for(x = 0; x < FIELD_WIDTH; ++x){
         printf("--");
     }
+
+    printf("+");
+    for(x = 0; x < 5; ++x){ // место для side_bar, удлиняем палку сверху
+        printf("--");
+    }
+
     printf("+\r\n");
 
     for(y = 0; y < FIELD_HIGHT; ++y){
@@ -113,12 +119,20 @@ void render_draw(game_t *g){
             }
             
         }
+        printf("|");
+        print_sidebar(g, y); // выводим текущую строку side_bar
         printf("|\r\n"); // печатаем правую стенку
     }
     printf("+");
     for(x = 0; x < FIELD_WIDTH; ++x){
         printf("--");
     }
+
+    printf("+");
+    for(x = 0; x < 5; ++x){ //нижняя стенка
+        printf("--");
+    }
+
     printf("+\r\n");
 
     if(g->game_over){
