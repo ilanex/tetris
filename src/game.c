@@ -6,6 +6,12 @@
 
 #define HISTORY_FILE "History.txt"
 
+#define DROP_START_MS 500 // стартовый интервал падения
+#define DROP_MIN_MS 100 // минимальный интервал ниже которого не ускоряется
+#define SPEED_SCORE_STEP 500 // ускорение каждые 500 очков
+#define SPEED_MS_STEP 50 // ускорение на 50 мс
+
+
 static void spawn_random_piece(game_t *g){
     int type = rand() % PIECE_TYPES; //случайное число от 0 до 6
     piece_spawn(&g->current, type);
@@ -29,6 +35,16 @@ static long game_load_history(void){ // возвращает максимум и
 
     fclose(f);
     return max_record;
+}
+
+long game_get_drop_ms(const game_t *g){
+    long speedups = g->score / SPEED_SCORE_STEP; //кол-во ускорений
+    long ms = DROP_START_MS - speedups * SPEED_MS_STEP; // расчет нового времени
+
+    if(ms < DROP_MIN_MS){
+        ms = DROP_MIN_MS; //потолок скорости
+    }
+    return ms;
 }
 
 void game_save_history(long score){
