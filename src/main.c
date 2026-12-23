@@ -40,8 +40,12 @@ int main(void){
         int key = terminal_read_key();
 
         if(key == 'p'){
+            if(g.score > 0 && !g.game_over){
+                game_save_history(g.score);
+            }
             running = 0;
         }
+
         else if(key != -1 && !g.game_over){
             handle_key(&g, key);
         }

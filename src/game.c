@@ -31,13 +31,14 @@ static long game_load_history(void){ // возвращает максимум и
     return max_record;
 }
 
-static void game_save_history(long score){
+void game_save_history(long score){
     FILE *f = fopen(HISTORY_FILE, "a");
     if (f == NULL){
+        printf("[DEBUG] fopen failed\n");
         return;
     }
 
-    fprintf(f, "%ld", score);
+    fprintf(f, "%ld\n", score);
     fclose(f);
 }
 
@@ -75,9 +76,10 @@ static void lock_and_spawn_next(game_t *g){
     spawn_random_piece(g);
     if(field_check_collision(g, &g->current)){ // если нет места для спавна
         g->game_over = 1; //конец игры
-        if(g->max_score < g->score){ // если новый рекорд, то обноляем его
+        if(g->score > 0){ // если новый рекорд, то обноляем его
             game_save_history(g->score);
         }
+        
     }
 }
 
