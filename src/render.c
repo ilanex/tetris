@@ -139,7 +139,7 @@ void render_draw(game_t *g){
         printf("GAME OVER! p - quit\r\n");
     }
     else{
-        printf("a/d - move, w - rotate, s - soft drop, space - hard drop, p - quit\r\n");
+        printf("a/d - move, w - rotate, s - soft drop, space - hard drop, h - hold, p - quit\r\n");
     }
     fflush(stdout);
 }

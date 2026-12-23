@@ -139,7 +139,7 @@ void game_hold(game_t *g){
         piece_spawn(&g->current, g->hold_type);
         g->hold_type = t;
     }
-    if(field_check_collision(&g, &g->current)){ //если вдруг место наверху занято то проигрыш
+    if(field_check_collision(g, &g->current)){ //если вдруг место наверху занято то проигрыш
         g->game_over = 1;
     }
 

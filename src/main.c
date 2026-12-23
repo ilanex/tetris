@@ -21,6 +21,7 @@ static void handle_key(game_t *g, int key){
         case 's': game_try_move(g, 0, 1, 0); break;
         case 'w': game_try_move(g, 0, 0, 1); break;
         case ' ': game_hard_drop(g); break;
+        case 'h': game_hold(g); break;
         default: break;
     }
 }
