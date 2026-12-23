@@ -93,7 +93,7 @@ static void lock_and_spawn_next(game_t *g){
 
     spawn_next_piece(g);
     g->hold_used = 0; // hold снова доступен
-    
+
     if(field_check_collision(g, &g->current)){ // если нет места для спавна
         g->game_over = 1; //конец игры
         if(g->score > 0){ // если новый рекорд, то обноляем его
@@ -122,4 +122,26 @@ void game_hard_drop(game_t *g){
     lock_and_spawn_next(g); //когда приземлились, спавним новую фигуру
 }
 
+void game_hold(game_t *g){
+    int t;
 
+    if(g->game_over || g->hold_used){
+        return; // так как запас уже использован в этом ходу
+    }
+    t = g->current.type;
+
+    if(g->hold_type == -1){ // если запас пуст, то просто откладываем и спавним след
+        g->hold_type = t;
+        piece_spawn(&g->current, g->next_type);
+        g->next_type = rand() % PIECE_TYPES;
+    }
+    else{ // делаем обмен
+        piece_spawn(&g->current, g->hold_type);
+        g->hold_type = t;
+    }
+    if(field_check_collision(&g, &g->current)){ //если вдруг место наверху занято то проигрыш
+        g->game_over = 1;
+    }
+
+    g->hold_used = 1; // теперь что-то в запасе лежит
+}

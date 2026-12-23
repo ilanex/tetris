@@ -9,5 +9,6 @@ void game_tick(game_t *g);
 void game_hard_drop(game_t *g);
 void game_save_history(long score);
 long game_get_drop_ms(const game_t *g);
+void game_hold(game_t *g);
 
 #endif
