@@ -18,6 +18,7 @@ typedef struct{
     int cells[FIELD_HIGHT][FIELD_WIDTH];
     piece_t current;
     long score;
+    long max_score;
     int game_over;
 } game_t;
 
