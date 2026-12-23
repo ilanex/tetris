@@ -12,10 +12,9 @@
 #define SPEED_MS_STEP 50 // ускорение на 50 мс
 
 
-static void spawn_random_piece(game_t *g){
-    int type = rand() % PIECE_TYPES; //случайное число от 0 до 6
-    piece_spawn(&g->current, type);
-
+static void spawn_next_piece(game_t *g){ // теперь работаем не с текущей, а как бы след фигурой
+    piece_spawn(&g->current, g->next_type);
+    g->next_type = rand() % PIECE_TYPES; //случайное число от 0 до 6
 }
 
 static long game_load_history(void){ // возвращает максимум из файла
@@ -63,7 +62,7 @@ void game_init(game_t *g){
     g->score = 0;
     g->game_over = 0;
     g->max_score = game_load_history();
-    spawn_random_piece(g);
+    spawn_next_piece(g);
 }
 
 int game_try_move(game_t *g, int dx, int dy, int drotation){
@@ -89,7 +88,7 @@ static void lock_and_spawn_next(game_t *g){
         g->score += lines * 100; //начисляем нужное кол-во очков за соответствуещее кол-во убранных строк
     }
 
-    spawn_random_piece(g);
+    spawn_next_piece(g);
     if(field_check_collision(g, &g->current)){ // если нет места для спавна
         g->game_over = 1; //конец игры
         if(g->score > 0){ // если новый рекорд, то обноляем его
