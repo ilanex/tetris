@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include "render.h"
 #include "piece.h"
+#include "field.h"
 
 //cells + piece = grid, то есть объединям уже зафиксированные фигуры с падающей на одном поле
 static void build_display_grid(game_t *g, int grid[FIELD_HIGHT][FIELD_WIDTH]){
@@ -13,6 +14,22 @@ static void build_display_grid(game_t *g, int grid[FIELD_HIGHT][FIELD_WIDTH]){
     }
 
     piece_t *p = &g->current;
+    int ghost_y = field_get_drop_y(g, p);
+
+    for(y = 0; y < PIECE_SIZE; ++y){
+        for(x = 0; x < PIECE_SIZE; ++x){
+            if(!piece_get_cell(p->type, p->rotation, x, y)){
+                continue;
+            }
+
+            int fx = p->x + x;
+            int fy = ghost_y + y;
+            if(fx >= 0 && fx < FIELD_WIDTH && fy >= 0 && fy < FIELD_HIGHT){
+                grid[fy][fx] = -1; //для обозначения тени фигуры
+            }
+        }
+    }
+
     for(y = 0; y < PIECE_SIZE; ++y){
         for(x = 0; x < PIECE_SIZE; ++x){
             if (!piece_get_cell(p->type, p->rotation, x, y)){
