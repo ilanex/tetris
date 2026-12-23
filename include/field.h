@@ -7,5 +7,6 @@ void field_init(game_t *g);
 int field_check_collision(game_t *g, piece_t *p);
 void field_lock_piece(game_t *g);
 int field_clear_lines(game_t *g);
+int field_get_drop_y(game_t *g, piece_t *p);
 
 #endif

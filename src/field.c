@@ -88,3 +88,14 @@ int field_clear_lines(game_t *g){
     }
     return cleared;
 }
+
+int field_get_drop_y(game_t *g, piece_t *p){
+    piece_t ghost = *p;
+    int y = p->y;
+
+    while(!field_check_collision(g, &ghost)){
+        y = ghost.y; //последняя валидная позиция
+        ghost.y++; // смещаемся вниз
+    }
+    return y; // возвращение последнего корректного положения
+}
