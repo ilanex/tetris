@@ -1,12 +1,34 @@
 #include<stdlib.h>
+#include<stdio.h>
 #include "game.h"
 #include "field.h"
 #include "piece.h"
+
+#define HISTORY_FILE "History.txt"
 
 static void spawn_random_piece(game_t *g){
     int type = rand() % PIECE_TYPES; //случайное число от 0 до 6
     piece_spawn(&g->current, type);
 
+}
+
+int game_load_history(void){ // возвращает максимум из файла
+    FILE* f = fopen(HISTORY_FILE, "r");
+    int max_record = 0;
+    int s;
+
+    if (f == NULL){
+        return 0;
+    }
+
+    while (fscanf(f, "%d", &s) == 1){
+        if(s > max_record){
+            max_record = s; // находим максимум в файле
+        }
+    }
+
+    fclose(f);
+    return max_record;
 }
 
 void game_init(game_t *g){
