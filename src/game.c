@@ -92,6 +92,8 @@ static void lock_and_spawn_next(game_t *g){
     }
 
     spawn_next_piece(g);
+    g->hold_used = 0; // hold снова доступен
+    
     if(field_check_collision(g, &g->current)){ // если нет места для спавна
         g->game_over = 1; //конец игры
         if(g->score > 0){ // если новый рекорд, то обноляем его
