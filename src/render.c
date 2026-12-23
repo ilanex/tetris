@@ -66,10 +66,10 @@ void render_draw(game_t *g){
     for(y = 0; y < FIELD_HIGHT; ++y){
         printf("|"); // Печатаем в строке левую стенку
         for(x = 0; x < FIELD_WIDTH; ++x){ // печатаем содержимое строки
-            if(grid[x][y] == 1){
+            if(grid[y][x] == 1){
                 printf("[]"); //если 1 значит чета на поле есть -> []
             }
-            else if (grid[x][y] == 0){
+            else if (grid[y][x] == 0){
                 printf("  "); //если 0 -> пустота
             }
             else{
