@@ -35,6 +35,7 @@ void game_init(game_t *g){
     field_init(g);
     g->score = 0;
     g->game_over = 0;
+    g->max_score = game_load_history();
     spawn_random_piece(g);
 }
 
