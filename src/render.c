@@ -47,10 +47,10 @@ static void build_display_grid(game_t *g, int grid[FIELD_HIGHT][FIELD_WIDTH]){
 
 static void print_sidebar(game_t *g, int y){ //отрисовка бокового инфо дисплея, ширина 10
     if(y == 0){
-        printf("  NEXT:   ");
+        printf("   NEXT:  ");
     }
-    else if(y >= 1 && y <= 4){
-        int ty = y - 1;
+    else if(y >= 3 && y <= 6){
+        int ty = y - 3;
         int x;
         printf(" ");
         for(x = 0; x < PIECE_SIZE; ++x){
@@ -58,11 +58,11 @@ static void print_sidebar(game_t *g, int y){ //отрисовка боковог
         }
         printf(" ");
     }
-    else if(y == 6){
-        printf("  HOLD:   ");
+    else if(y == 9){
+        printf("   HOLD:  ");
     }
-    else if(y >= 7 && y <= 10){
-        int ty = y - 7;
+    else if(y >= 12 && y <= 15){
+        int ty = y - 12;
         int x;
         printf(" ");
         if(g->hold_type == -1){ //если в запасе ничего
